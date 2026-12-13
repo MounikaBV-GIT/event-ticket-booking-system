@@ -2,8 +2,19 @@
 
 A full-stack web application developed using Django REST Framework and React. Customers can browse events, book tickets, and manage their bookings. Administrators can manage events and ticket availability.
 
-## Features
+## Live Demo
 
+- **Frontend:** https://event-ticket-booking-frontend-548k.onrender.com
+- **Backend API:** https://event-ticket-booking-system-xxu5.onrender.com
+
+You can register as a customer and explore event browsing, ticket booking, booking history, and cancellation.
+
+Administrators can log in to manage events, update event details, and manage ticket availability.
+
+## GitHub Repository
+
+https://github.com/MounikaBV-GIT/event-ticket-booking-system
+## Features
 ### Customer
 - User registration and login
 - JWT-based authentication
@@ -44,7 +55,7 @@ A full-stack web application developed using Django REST Framework and React. Cu
 You can use the following demo account to explore the admin functionality:
 
 - **Login URL:** `/login`
-- **Email:** mounika@gmail.com
+- **Email:** admin@gmail.com
 - **Password:** 123
 
 *Note: Replace these placeholders with a working demo account before publishing. Do not use personal or production credentials.*
