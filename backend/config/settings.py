@@ -169,6 +169,7 @@ REST_FRAMEWORK = {
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
+     "https://event-ticket-booking-frontend-548k.onrender.com",
 ]
 
 AUTH_USER_MODEL = 'accounts.User'
