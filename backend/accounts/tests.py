@@ -241,7 +241,44 @@ class UserRegistrationTest(APITestCase):
 
         user = User.objects.get(username='spaceduser')
         self.assertIsNotNone(user)
+    def test_customer_can_register_using_auth_endpoint(self):
+        response = self.client.post(
+            '/api/auth/register/',
+            {
+                'username': 'authcustomer',
+                'email': 'authcustomer@example.com',
+                'password': 'StrongPass123!',
+                'password2': 'StrongPass123!'
+            },
+            format='json'
+        )
 
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_201_CREATED
+        )
+        self.assertEqual(response.data['username'], 'authcustomer')
+    def test_customer_can_login_using_auth_endpoint(self):
+        user = User.objects.create_user(
+            username='authloginuser',
+            email='authlogin@example.com',
+            password='StrongPass123!'
+        )
+
+        response = self.client.post(
+            '/api/auth/login/',
+            {
+                'username': 'authloginuser',
+                'password': 'StrongPass123!'
+            },
+            format='json'
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIn('access', response.data)
+        self.assertIn('refresh', response.data)
+
+        
 class UserLoginTest(APITestCase):
 
     def setUp(self):

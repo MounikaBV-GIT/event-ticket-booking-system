@@ -8,6 +8,7 @@ from accounts.models import User
 from rest_framework_simplejwt.tokens import RefreshToken
 from datetime import timedelta
 
+
 class EventListAPITest(APITestCase):
 
     def test_get_all_events(self):
@@ -281,7 +282,66 @@ class EventListAPITest(APITestCase):
             response.data[0]['category'],
             'CONFERENCE'
         )
+    def test_filter_events_by_date_range(self):
+        Event.objects.create(
+            event_code='DATE001',
+            name='January Event',
+            venue='Bengaluru',
+            category='CONFERENCE',
+            date_time=timezone.now() + timedelta(days=5),
+            ticket_price=500,
+            available_seats=50
+        )
 
+        Event.objects.create(
+            event_code='DATE002',
+            name='February Event',
+            venue='Mysuru',
+            category='CONFERENCE',
+            date_time=timezone.now() + timedelta(days=20),
+            ticket_price=700,
+            available_seats=50
+        )
+
+        start_date = (timezone.now() + timedelta(days=3)).date()
+        end_date = (timezone.now() + timedelta(days=10)).date()
+
+        response = self.client.get(
+            f'/api/events/?start_date={start_date}&end_date={end_date}'
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.data), 1)
+        self.assertEqual(response.data[0]['event_code'], 'DATE001')
+    def test_filter_events_by_price_range(self):
+        Event.objects.create(
+            event_code='PRICE001',
+            name='Affordable Event',
+            venue='Bengaluru',
+            category='CONFERENCE',
+            date_time=timezone.now() + timedelta(days=5),
+            ticket_price=500,
+            available_seats=50
+        )
+
+        Event.objects.create(
+            event_code='PRICE002',
+            name='Premium Event',
+            venue='Mysuru',
+            category='CONFERENCE',
+            date_time=timezone.now() + timedelta(days=10),
+            ticket_price=2000,
+            available_seats=50
+        )
+
+        response = self.client.get(
+            '/api/events/?min_price=400&max_price=1000'
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.data), 1)
+        self.assertEqual(response.data[0]['event_code'], 'PRICE001')
+        
 class EventCreationPermissionTest(APITestCase):
 
     def test_customer_cannot_create_event(self):

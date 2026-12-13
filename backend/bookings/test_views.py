@@ -676,3 +676,14 @@ class BookingAPITest(APITestCase):
         self.assertEqual(len(response.data), 2)
         self.assertEqual(response.data[0]['id'], second_booking.id)
         self.assertEqual(response.data[1]['id'], first_booking.id)
+    def test_customer_can_access_booking_history_me_endpoint(self):
+        user = User.objects.create_user(
+            username='meendpointuser',
+            password='TestPass123!'
+        )
+        self.client.force_authenticate(user=user)
+
+        response = self.client.get('/api/bookings/me/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data, [])
